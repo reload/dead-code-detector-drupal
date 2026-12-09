@@ -307,17 +307,19 @@ final class ServiceDefinitions
      */
     private static function resolveCallable(mixed $callable, array $classByServiceId): ?array
     {
-        [$target, $methodName] = match (true) {
+        $pair = match (true) {
             is_array($callable) && is_string($callable[0] ?? null) && is_string($callable[1] ?? null)
                 => [$callable[0], $callable[1]],
             is_string($callable) && str_contains($callable, '::') => explode('::', $callable, 2),
             // An invokable service.
             is_string($callable) && str_starts_with($callable, '@') => [$callable, '__invoke'],
-            default => [null, null],
+            default => null,
         };
-        if ($target === null || $methodName === null) {
+        if ($pair === null) {
             return null;
         }
+
+        [$target, $methodName] = $pair;
 
         if (str_starts_with($target, '@')) {
             $className = $classByServiceId[ltrim($target, '@')] ?? null;

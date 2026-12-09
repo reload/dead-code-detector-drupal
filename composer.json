@@ -21,7 +21,7 @@
         "twig/twig": "^3.0"
     },
     "require-dev": {
-        "drupal/core": "^11.3 || ^12",
+        "drupal/core": "^11.4 || ^12",
         "infection/infection": "^0.35.6",
         "phpat/phpat": "^0.12.5",
         "phpstan/phpstan-phpunit": "^2.0",
