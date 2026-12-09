@@ -21,6 +21,13 @@ parameters:
             paths:
                 - src/Core/Settings/SettingLists.php
                 - src/Core/Twig/TwigTemplates.php
+        # PHPStan 2.4 counts basename() as impure, as it reads the locale. The
+        # decisions use it only to name a file in a note. Older versions do not
+        # report it, so the entry can go unmatched.
+        -
+            identifier: impure.functionCall
+            message: '#^Impure call to function basename\(\) in pure method #'
+            reportUnmatched: false
     shipmonkRules:
         classSuffixNaming:
             superclassToSuffixMapping:
